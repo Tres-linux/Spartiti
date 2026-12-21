@@ -19,9 +19,6 @@ body {
     font-family: Arial, sans-serif;
     min-height: 100vh;
 }
-
-/* HEADER */
-
 header {
     padding: 35px 8%;
     border-bottom: 1px solid #292932;
@@ -49,8 +46,6 @@ header p {
     padding: 0 25px;
 }
 
-/* RICERCA */
-
 .search-box {
     margin-bottom: 35px;
 }
@@ -74,8 +69,6 @@ header p {
     color: #777782;
 }
 
-/* ARTISTI */
-
 .artist {
     background: #1b1b23;
     border: 1px solid #292932;
@@ -95,8 +88,6 @@ header p {
     font-size: 13px;
     margin-bottom: 17px;
 }
-
-/* CANZONI */
 
 .songs {
     display: flex;
@@ -140,16 +131,12 @@ header p {
     display: none;
 }
 
-/* MESSAGGIO */
-
 .no-results {
     display: none;
     text-align: center;
     color: #888894;
     padding: 40px;
 }
-
-/* FOOTER */
 
 footer {
     text-align: center;
@@ -170,8 +157,6 @@ footer {
 
 <div class="container">
 
-    <!-- BARRA DI RICERCA -->
-
     <div class="search-box">
         <input
             type="text"
@@ -179,8 +164,6 @@ footer {
             placeholder="⌕ Cerca un artista o una canzone..."
         >
     </div>
-
-    <!-- LISTA ARTISTI -->
 
     <div id="music-library"></div>
 
@@ -195,10 +178,6 @@ footer {
 </footer>
 
 <script>
-
-// ==================================
-// INSERISCI QUI I TUOI ARTISTI
-// ==================================
 
 const artists = [
 
@@ -388,10 +367,6 @@ const artists = [
     }
 ];
 
-// ==================================
-// CREAZIONE DELLA LIBRERIA
-// ==================================
-
 const library = document.getElementById("music-library");
 
 function displayArtists(search = "") {
@@ -408,9 +383,6 @@ function displayArtists(search = "") {
 
         const artistMatches =
             artist.name.toLowerCase().includes(search.toLowerCase());
-
-        // Se cerco un artista mostro tutte le sue canzoni.
-        // Se cerco una canzone mostro solo quella trovata.
 
         if (artistMatches || matchingSongs.length > 0) {
 
@@ -466,9 +438,6 @@ function displayArtists(search = "") {
 
 }
 
-// ==================================
-// RICERCA IN TEMPO REALE
-// ==================================
 
 document.getElementById("search").addEventListener("input", function() {
 
@@ -476,7 +445,6 @@ document.getElementById("search").addEventListener("input", function() {
 
 });
 
-// AVVIO
 
 displayArtists();
 
