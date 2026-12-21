@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Music Library</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101014;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    padding: 35px 8%;
+    border-bottom: 1px solid #292932;
+}
+
+header h1 {
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+header span {
+    color: #a78bfa;
+}
+
+header p {
+    color: #888894;
+    margin-top: 8px;
+}
+
+/* CONTENUTO */
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+/* RICERCA */
+
+.search-box {
+    margin-bottom: 35px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 17px 20px;
+    border-radius: 12px;
+    border: 1px solid #343440;
+    background: #1b1b23;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #a78bfa;
+}
+
+.search-box input::placeholder {
+    color: #777782;
+}
+
+/* ARTISTI */
+
+.artist {
+    background: #1b1b23;
+    border: 1px solid #292932;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.artist h2 {
+    color: #ffffff;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.artist-info {
+    color: #92929e;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+/* CANZONI */
+
+.songs {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+.song {
+    display: block;
+    text-decoration: none;
+    background: #252530;
+    padding: 13px 16px;
+    border-radius: 8px;
+    color: #d7d7df;
+    transition: 0.2s;
+    }
+
+.song:hover {
+    background: #333044;
+    color: #c4b5fd;
+    transform: translateX(4px);
+    }
+.song {
+    background: #252530;
+    padding: 13px 16px;
+    border-radius: 8px;
+    color: #d7d7df;
+    transition: 0.2s;
+}
+
+.song:hover {
+    background: #333044;
+    color: #c4b5fd;
+    transform: translateX(4px);
+}
+
+.song.hidden {
+    display: none;
+}
+
+.artist.hidden {
+    display: none;
+}
+
+/* MESSAGGIO */
+
+.no-results {
+    display: none;
+    text-align: center;
+    color: #888894;
+    padding: 40px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #666672;
+    padding: 35px;
+    font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>♫ My <span>Music</span> Library</h1>
+    <p>La tua raccolta musicale personale</p>
+</header>
+
+<div class="container">
+
+    <!-- BARRA DI RICERCA -->
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="search"
+            placeholder="⌕ Cerca un artista o una canzone..."
+        >
+    </div>
+
+    <!-- LISTA ARTISTI -->
+
+    <div id="music-library"></div>
+
+    <div class="no-results" id="no-results">
+        Nessun risultato trovato.
+    </div>
+
+</div>
+
+<footer>
+    My Music Library · La tua musica, la tua collezione.
+</footer>
+
+<script>
+
+// ==================================
+// INSERISCI QUI I TUOI ARTISTI
+// ==================================
+
+const artists = [
+
+    {
+        name: "Olivia Rodrigo",
+        songs: [
+            {
+                title: "Vampire", 
+                link: "https://www.accordiespartiti.it/accordi/internazionali/rodrigo-olivia/vampire/"
+            },
+            {
+                title: "The cure",
+                link: "https://www.accordiespartiti.it/accordi/internazionali/rodrigo-olivia/the-cure/"
+
+            }
+        ]
+    },
+
+    {
+        name: "Radiohead",
+        songs: [
+            {
+                title: "Creep",
+                link: "https://www.accordiespartiti.it/accordi/internazionali/radiohead/spartito-per-chitarra-e-tastiera-di-creep-radiohead/"
+            },
+            {
+                title: "Let Down",
+                link: "https://www.accordiespartiti.it/accordi/internazionali/radiohead/let-down/"
+
+            }
+        ]
+    },
+
+    {
+        name: "Tony Pitony",
+        songs: [
+            {
+                title: "Culo",
+                link: "https://www.accordiespartiti.it/accordi/italiani/tony-pitony/culo/"
+            },
+            {
+                title: "Donne Ricche",
+                link: "https://www.accordiespartiti.it/accordi/italiani/tony-pitony/donne-ricche/"
+            }
+        ]
+    },
+    {
+        name: "Isak Danielson",
+        songs: [
+            {
+                title: "Goodbye to a lover again",
+                link: "https://tabs.ultimate-guitar.com/tab/isak-danielson/goodbye-to-a-lover-again-chords-6622904"
+            }
+        ]
+    },
+    {
+        name: "Negramaro",
+        songs: [
+            {
+                title: "Estate",
+                link: "https://www.accordiespartiti.it/accordi/italiani/negramaro/estate-4/"
+            }
+        ]
+    },
+    {
+        name: "Christmas",
+        songs: [
+            {
+                title: "Last Christmas",
+                link: "https://www.accordiespartiti.it/accordi/internazionali/wham/last-christamas/"
+            },
+            {
+                title: "Jingle bells",
+                link: "https://www.accordiespartiti.it/accordi/musica-popolare/canti-natalizi/jingle-bell-rock/"
+            }
+        ]
+    },
+    {
+        name: "Will",
+        songs: [
+             {
+                title: "Cosa mi fai",
+                link: "https://www.ilchitarristasullaspiaggia.it/2026/11/cosa-mi-fai-will.html"
+             }
+        ]
+    },
+    {
+        name: "Calcutta",
+        songs: [
+            {
+                title: "Frosinone",
+                link: "https://www.accordiespartiti.it/accordi/italiani/calcutta/testo-e-accordi-per-chitarra-di-frosinone-calcutta/"
+            }
+        ]
+    },
+    {
+        name: "Ernia",
+        songs: [
+            {
+                title: "Superclassico",
+                link: "https://www.accordiespartiti.it/accordi/italiani/ernia/superclassico/"
+            }
+        ]
+    },
+    {
+        name: "The Dresden Dolls",
+        songs: [
+            {
+                title: "My Alcoholic friends",
+                link: "https://tabs.ultimate-guitar.com/tab/the-dresden-dolls/my-alcoholic-friends-chords-1208335"
+            }
+        ]
+    },
+    {
+        name: "Laufey",
+        songs: [
+            {
+                title: "From the start",
+                link: "https://www.accordiespartiti.it/accordi/internazionali/laufey/from-the-start/"
+            }
+        ]
+    },
+    {
+        name: "Billie Eilish",
+        songs: [
+            {
+                title: "Wildflower",
+                link: "https://www.accordiespartiti.it/accordi/internazionali/eilish-billie/wildflower/"
+            }
+        ]
+    },
+    {
+        name: "Pink Floyd",
+        songs: [
+            {
+                title: "Wish you were here",
+                link: "https://www.accordiespartiti.it/accordi/internazionali/pink-floyd/wish-you-were-here-3/"
+            },
+            {
+                title: "Another brick in the wall",
+                link: "https://www.accordiespartiti.it/accordi/internazionali/pink-floyd/pink-floyd-another-brick-in-the-wall-chords-tab-lyrics-accordi/"
+            }
+        ]
+    },
+    {
+        name: "Ultimo",
+        songs: [
+            {
+                title: "Pianei",
+                link: "https://www.accordiespartiti.it/accordi/italiani/ultimo/pianeti/"
+            }
+        ]
+    },
+    {
+        name: "Helluva boss",
+        songs: [
+            {
+                title: "What went wrong",
+                link: "https://www.accordiespartiti.it/accordi/italiani/ultimo/pianeti/"
+            },
+            {
+                title: "All 2 u motherfucker",
+                link: "https://tabs.ultimate-guitar.com/tab/misc-cartoons/helluva-boss-all-2-u-motherfucker-chords-5322798"
+            },
+            {
+                title: "I will be okay",
+                link: "https://tabs.ultimate-guitar.com/tab/misc-cartoons/helluva-boss-i-will-be-okay-chords-5582268"
+            }
+        ]
+    },
+    {
+        name: "Hazbin hotel",
+        songs: [
+            {
+                title: "Gravity",
+                link: "https://tabs.ultimate-guitar.com/tab/misc-cartoons/hazbin-hotel-season-2-gravity-chords-5983472"
+            },
+            {
+                title: "Losin streak",
+                link: "https://tabs.ultimate-guitar.com/tab/misc-cartoons/hazbin-hotel-season-2-losin-streak-chords-6029822"
+            },
+            {
+                title: "Love in a bottle",
+                link: "https://tabs.ultimate-guitar.com/tab/misc-cartoons/hazbin-hotel-season-2-love-in-a-bottle-chords-6029804"
+            } 
+        ]
+    }
+];
+
+// ==================================
+// CREAZIONE DELLA LIBRERIA
+// ==================================
+
+const library = document.getElementById("music-library");
+
+function displayArtists(search = "") {
+
+    library.innerHTML = "";
+
+    let totalResults = 0;
+
+    artists.forEach(artist => {
+
+        const matchingSongs = artist.songs.filter(song =>
+            song.title.toLowerCase().includes(search.toLowerCase())
+        );
+
+        const artistMatches =
+            artist.name.toLowerCase().includes(search.toLowerCase());
+
+        // Se cerco un artista mostro tutte le sue canzoni.
+        // Se cerco una canzone mostro solo quella trovata.
+
+        if (artistMatches || matchingSongs.length > 0) {
+
+            totalResults++;
+
+            const visibleSongs = artistMatches
+                ? artist.songs
+                : matchingSongs;
+
+            const artistElement = document.createElement("div");
+            artistElement.className = "artist";
+
+            const title = document.createElement("h2");
+            title.textContent = artist.name;
+
+            const info = document.createElement("div");
+            info.className = "artist-info";
+            info.textContent = artist.songs.length + " canzoni";
+
+            const songsContainer = document.createElement("div");
+            songsContainer.className = "songs";
+
+            visibleSongs.forEach(song => {
+
+                const songElement = document.createElement("a");
+
+                songElement.className = "song";
+
+                songElement.textContent = "♫  " + song.title;
+
+                songElement.href = song.link;
+
+                songElement.target = "_blank";
+
+                songElement.rel = "noopener noreferrer";
+
+                songsContainer.appendChild(songElement);
+
+            });
+
+            artistElement.appendChild(title);
+            artistElement.appendChild(info);
+            artistElement.appendChild(songsContainer);
+
+            library.appendChild(artistElement);
+
+        }
+
+    });
+
+    document.getElementById("no-results").style.display =
+        totalResults === 0 ? "block" : "none";
+
+}
+
+// ==================================
+// RICERCA IN TEMPO REALE
+// ==================================
+
+document.getElementById("search").addEventListener("input", function() {
+
+    displayArtists(this.value);
+
+});
+
+// AVVIO
+
+displayArtists();
+
+</script>
+
+</body>
+</html>
